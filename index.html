@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treino Semanal - Gabriel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #ede9fe 0%, #f3f4f6 100%);
+            padding: 16px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: #7c3aed;
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px rgba(124, 58, 237, 0.2);
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .day-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .day-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #ede9fe;
+        }
+
+        .day-icon {
+            width: 40px;
+            height: 40px;
+            background: #7c3aed;
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .day-title h2 {
+            font-size: 20px;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+
+        .day-title p {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .exercise {
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .exercise:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: #7c3aed;
+        }
+
+        .exercise-name {
+            flex: 1;
+            font-size: 16px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        details {
+            margin-top: 8px;
+        }
+
+        summary {
+            background: #ede9fe;
+            color: #7c3aed;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary:hover {
+            background: #7c3aed;
+            color: white;
+        }
+
+        details[open] summary {
+            background: #7c3aed;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .video-wrapper {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 250px;
+            border: none;
+            display: block;
+        }
+
+        .fallback-link {
+            display: block;
+            background: #7c3aed;
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .fallback-link:active {
+            background: #6d28d9;
+        }
+
+        @media (min-width: 640px) {
+            body {
+                padding: 24px;
+            }
+
+            header h1 {
+                font-size: 32px;
+            }
+
+            .day-section {
+                padding: 24px;
+            }
+
+            .video-wrapper iframe {
+                height: 315px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .video-wrapper iframe {
+                height: 400px;
+            }
+        }
+
+        .stats {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 120px;
+            background: #ede9fe;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #7c3aed;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏋️ Treino Semanal</h1>
+            <p>Acompanhe seu progresso semanal</p>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCompleted">0</div>
+                    <div class="stat-label">Concluídos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">26</div>
+                    <div class="stat-label">Total</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="progressPercent">0%</div>
+                    <div class="stat-label">Progresso</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- SEGUNDA - CARDIO HIIT -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-icon">SEG</div>
+                <div class="day-title">
+                    <h2>Cardio HIIT</h2>
+                    <p>Alta intensidade intervalada</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex1" data-exercise="1" onchange="updateStats()">
+                    <label for="ex1" class="exercise-name">Jumping Jacks (Polichinelos)</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/YJbkVbNNops?si=2_LsVHAL6p9niiDh" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=YJbkVbNNops" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex2" data-exercise="2" onchange="updateStats()">
+                    <label for="ex2" class="exercise-name">Mountain Climber</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/8wuUiihTbdw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=8wuUiihTbdw" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex3" data-exercise="3" onchange="updateStats()">
+                    <label for="ex3" class="exercise-name">Skater Lateral</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/gS4F_YrwZVs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=gS4F_YrwZVs" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex4" data-exercise="4" onchange="updateStats()">
+                    <label for="ex4" class="exercise-name">High Knees</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/VGb_fJ81yWc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=VGb_fJ81yWc" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+        </div>
+
+        <!-- TERÇA - FORÇA INFERIORES -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-icon">TER</div>
+                <div class="day-title">
+                    <h2>Força - Inferiores</h2>
+                    <p>Pernas, glúteos e core</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex5" data-exercise="5" onchange="updateStats()">
+                    <label for="ex5" class="exercise-name">Agachamento Goblet</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/pcxQcWeB3Uw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=pcxQcWeB3Uw" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex6" data-exercise="6" onchange="updateStats()">
+                    <label for="ex6" class="exercise-name">Afundo com Halteres</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/6SHmjfEAwe0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=6SHmjfEAwe0" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex7" data-exercise="7" onchange="updateStats()">
+                    <label for="ex7" class="exercise-name">Glute Bridge com Halter</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/n6g5stzArzI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=n6g5stzArzI" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex8" data-exercise="8" onchange="updateStats()">
+                    <label for="ex8" class="exercise-name">Panturrilha em Pé com Halter</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/9wf99TOtw6g" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=9wf99TOtw6g" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex9" data-exercise="9" onchange="updateStats()">
+                    <label for="ex9" class="exercise-name">Prancha</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/qNRqGqESAWU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=qNRqGqESAWU" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+        </div>
+
+        <!-- QUINTA - FORÇA SUPERIORES -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-icon">QUI</div>
+                <div class="day-title">
+                    <h2>Força - Superiores</h2>
+                    <p>Costas, ombros, braços e core</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex10" data-exercise="10" onchange="updateStats()">
+                    <label for="ex10" class="exercise-name">Remada Curvada com Halteres</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/Vk6c7CjtM14" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=Vk6c7CjtM14" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex11" data-exercise="11" onchange="updateStats()">
+                    <label for="ex11" class="exercise-name">Desenvolvimento de Ombro</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/MmHTcVK-1tU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=MmHTcVK-1tU" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex12" data-exercise="12" onchange="updateStats()">
+                    <label for="ex12" class="exercise-name">Rosca Bíceps</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/k31LK_VASok" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=k31LK_VASok" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex13" data-exercise="13" onchange="updateStats()">
+                    <label for="ex13" class="exercise-name">Tríceps Francês</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/_XIrAEnCqn8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=_XIrAEnCqn8" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex14" data-exercise="14" onchange="updateStats()">
+                    <label for="ex14" class="exercise-name">Flexão de Braço</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/9ozLIq3Nmkw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=9ozLIq3Nmkw" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex15" data-exercise="15" onchange="updateStats()">
+                    <label for="ex15" class="exercise-name">Dead Bug</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/jbWmbhElf3Q" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=jbWmbhElf3Q" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+        </div>
+
+        <!-- SEXTA - CIRCUITO METABÓLICO -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-icon">SEX</div>
+                <div class="day-title">
+                    <h2>Circuito Metabólico</h2>
+                    <p>Potência e resistência</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex16" data-exercise="16" onchange="updateStats()">
+                    <label for="ex16" class="exercise-name">Agachamento com Salto</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/R-M0lqRDqng" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=R-M0lqRDqng" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex17" data-exercise="17" onchange="updateStats()">
+                    <label for="ex17" class="exercise-name">Step-up em Cadeira</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/mB_QVEAydjg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=mB_QVEAydjg" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex18" data-exercise="18" onchange="updateStats()">
+                    <label for="ex18" class="exercise-name">Burpee Modificado</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/Vl7Jblxlm40" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=Vl7Jblxlm40" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex19" data-exercise="19" onchange="updateStats()">
+                    <label for="ex19" class="exercise-name">Prancha Lateral</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/OdmzLTCYKgA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=OdmzLTCYKgA" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+        </div>
+
+        <!-- MOBILIDADE DIÁRIA -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-icon">📅</div>
+                <div class="day-title">
+                    <h2>Mobilidade Diária</h2>
+                    <p>Alongamento e prevenção</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex20" data-exercise="20" onchange="updateStats()">
+                    <label for="ex20" class="exercise-name">Gato-Camelo</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/zwSYR-Kifkg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=zwSYR-Kifkg" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex21" data-exercise="21" onchange="updateStats()">
+                    <label for="ex21" class="exercise-name">World's Greatest Stretch</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/-CiWQ2IvY34" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=-CiWQ2IvY34" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex22" data-exercise="22" onchange="updateStats()">
+                    <label for="ex22" class="exercise-name">90/90 Quadril</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/F1XdXdCjERk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=F1XdXdCjERk" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex23" data-exercise="23" onchange="updateStats()">
+                    <label for="ex23" class="exercise-name">Alongamento Posterior Sentado</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/2s6jU4I5gy4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=2s6jU4I5gy4" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex24" data-exercise="24" onchange="updateStats()">
+                    <label for="ex24" class="exercise-name">Good Morning com Halter</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/YA-h3n9L4YU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=YA-h3n9L4YU" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex25" data-exercise="25" onchange="updateStats()">
+                    <label for="ex25" class="exercise-name">Pigeon Pose</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/M1gEGLtF1p0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=M1gEGLtF1p0" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+
+            <div class="exercise">
+                <div class="exercise-header">
+                    <input type="checkbox" id="ex26" data-exercise="26" onchange="updateStats()">
+                    <label for="ex26" class="exercise-name">Cossack Squat</label>
+                </div>
+                <details>
+                    <summary>Ver vídeo</summary>
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/iPZNB5GsOnM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=iPZNB5GsOnM" target="_blank" class="fallback-link">📺 Abrir no YouTube</a>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load and save progress using localStorage
+        function loadProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                const exerciseId = checkbox.getAttribute('data-exercise');
+                const isChecked = localStorage.getItem(`exercise_${exerciseId}`) === 'true';
+                checkbox.checked = isChecked;
+            });
+            updateStats();
+        }
+
+        function updateStats() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const total = checkboxes.length;
+            let completed = 0;
+            
+            checkboxes.forEach(checkbox => {
+                const exerciseId = checkbox.getAttribute('data-exercise');
+                localStorage.setItem(`exercise_${exerciseId}`, checkbox.checked);
+                if (checkbox.checked) completed++;
+            });
+
+            const percent = Math.round((completed / total) * 100);
+            document.getElementById('totalCompleted').textContent = completed;
+            document.getElementById('progressPercent').textContent = percent + '%';
+        }
+
+        // Load on page load
+        window.addEventListener('DOMContentLoaded', loadProgress);
+    </script>
+</body>
+</html>
